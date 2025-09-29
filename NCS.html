@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NCS - Medidor de Lixo</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* reset / box-sizing */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('sitencs.jpeg') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      background-color: rgba(192,192,192,0.45);
+    }
+
+    .login-box {
+      background: #e6f2ff;
+      padding: 22px;
+      border-radius: 8px;
+      width: 360px;              /* largura da caixinha */
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    }
+
+    /* Imagem da logo (ajuste automático) */
+    .logo img {
+      display: block;
+      max-width: 80%;
+      height: auto;
+      margin: 0 auto;
+      max-height: 72px; /* ajuste aqui para deixar maior/menor */
+    }
+
+    .login-box h2 {
+      font-size: 20px;
+      margin: 6px 0 8px;
+      color: #000;
+    }
+
+    .login-box p {
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 14px;
+    }
+
+    .input-box {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 10px 40px; /* espaço para ícone à esquerda e olho à direita */
+      border: none;
+      background: #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .input-box i.fa-user,
+    .input-box i.fa-key {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      color: #555;
+      font-size: 16px;
+      pointer-events: none; /* ícone não captura clique */
+    }
+
+    .input-box i.toggle {
+      position: absolute;
+      top: 50%;
+      right: 12px;
+      transform: translateY(-50%);
+      color: #555;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .checkbox {
+      display: flex;
+      align-items: center;
+      font-size: 13px;
+      margin: 10px 0 6px;
+      gap: 8px;
+    }
+
+    .links {
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .links a { color: #000; text-decoration: none; }
+
+    .btn {
+      display:flex;
+      justify-content:center;
+      margin-top: 8px;
+    }
+
+    .btn button {
+      background:#40c4d7;
+      border:none;
+      color:white;
+      font-size:16px;
+      padding:10px 30px;
+      border-radius:6px;
+      cursor:pointer;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .btn button:hover{ background:#7fc7d2; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="login-box">
+      <div class="logo">
+        <img src="sitencss.png" alt="sitencss.png" id="logoImg">
+      </div>
+
+      <h2>Bem vindo ao site de lixo da sua escola NCS!</h2>
+      <p>Faça seu login colocando “aluno01” ou “funcionario01”</p>
+
+      <form id="loginForm">
+        <div class="input-box">
+          <i class="fa fa-user"></i>
+          <input type="text" name="usuario" placeholder="aluno01 funcionario01" autocomplete="username">
+        </div>
+
+        <div class="input-box">
+          <i class="fa fa-key"></i>
+          <input type="password" name="senha" id="senha" placeholder="Senha" autocomplete="current-password">
+          <i class="fa fa-eye toggle" id="toggleSenha" title="Mostrar/ocultar senha"></i>
+        </div>
+
+        <div class="checkbox">
+          <input type="checkbox" id="naoRobo"><label for="naoRobo">NÃO SOU UM ROBÔ</label>
+        </div>
+
+        <div class="links">
+          <a href="#">ESQUECI MINHA SENHA</a>
+        </div>
+
+        <div class="btn">
+          <button type="submit"><i class="fa fa-sign-in-alt"></i> ENTRAR</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Mostrar/ocultar senha
+    const senhaInput = document.getElementById('senha');
+    const toggleSenha = document.getElementById('toggleSenha');
+    toggleSenha.addEventListener('click', () => {
+      const type = senhaInput.type === 'password' ? 'text' : 'password';
+      senhaInput.type = type;
+      toggleSenha.classList.toggle('fa-eye-slash');
+    });
+
+    // Submeter o formulário com Enter (exemplo: só mostra alerta)
+    const form = document.getElementById('loginForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // aqui você colocaria a lógica de login real
+      alert('Tentativa de login (teste): ' + form.usuario.value);
+    });
+  </script>
+</body>
+</html>
